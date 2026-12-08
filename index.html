@@ -12,88 +12,138 @@
   --text:#e8eefc;--muted:#94a3b8;--line:#22304f;
   --accent:#3b82f6;--accent2:#06b6d4;--ok:#10b981;--warn:#f59e0b;--bad:#ef4444;
   --radius:14px;--safe-b:env(safe-area-inset-bottom,0px);
+  --primary:#3b82f6;--secondary:#06b6d4;--neutral:#0f1730;
+  --base-100:#0b1020;--base-200:#0f1730;--base-300:#131c33;--base-content:#e8eefc;
 }
 *{box-sizing:border-box}html,body{height:100%}
 body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  color:var(--text);background:radial-gradient(1100px 600px at 15% -10%,#1a2b63 0%,var(--bg) 55%);
-  min-height:100vh;-webkit-font-smoothing:antialiased}
-button{font:inherit;color:inherit;cursor:pointer}
-input,select{font:inherit;color:inherit}
+  color:var(--text);background:radial-gradient(1100px 600px at 15% -10%,color-mix(in srgb, var(--accent) 26%, var(--bg)) 0%,var(--bg) 55%);
+  min-height:100vh;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+input,select{font:inherit;color:inherit;-webkit-appearance:none;appearance:none}
 a{color:var(--accent2)}
 .app{max-width:980px;margin:0 auto;padding:0 14px calc(40px + var(--safe-b))}
 
-.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
-  padding:14px 18px;backdrop-filter:blur(12px);background:rgba(11,16,32,.78);
-  border-bottom:1px solid var(--line);margin:0 -14px 18px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
-.brand i{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:12px 14px;backdrop-filter:blur(12px);background:color-mix(in srgb, var(--bg) 82%, transparent);
+  border-bottom:1px solid var(--line);margin:0 -14px 16px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:clamp(.95rem,3.4vw,1.08rem);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brand i{display:grid;place-items:center;width:30px;height:30px;flex-shrink:0;border-radius:9px;
   background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:14px}
-.topActions{display:flex;gap:8px;align-items:center}
-.iconBtn{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;
+.topActions{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.iconBtn{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;
   background:var(--card);border:1px solid var(--line);transition:transform .15s,background .15s}
-.iconBtn:hover{background:#1c2846}.iconBtn:active{transform:scale(.94)}
+.iconBtn:hover{background:color-mix(in srgb, var(--card) 82%, var(--accent))}.iconBtn:active{transform:scale(.94)}
+
+/* Header Theme Picker & Custom Colors */
+.themeWrap{position:relative}
+.themeBtn{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 10px;border-radius:10px;
+  background:var(--card);border:1px solid var(--line);font-size:.82rem;font-weight:700;
+  transition:transform .15s,background .15s}
+.themeBtn:hover{background:color-mix(in srgb, var(--card) 82%, var(--accent))}
+.themeBtn:active{transform:scale(.96)}
+.themeDots{display:inline-flex;gap:3px;align-items:center}
+.themeDots span{width:8px;height:8px;border-radius:50%;border:1px solid rgba(128,128,128,.35)}
+.themePopover{position:fixed;right:12px;left:12px;top:62px;width:auto;max-width:380px;margin-left:auto;max-height:78vh;overflow-y:auto;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;z-index:55;
+  box-shadow:0 18px 42px rgba(0,0,0,.45)}
+.themePopover.hidden{display:none}
+.themePopHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;
+  font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.themeSearch{width:100%;padding:9px 11px;border-radius:9px;background:var(--bg2);border:1px solid var(--line);
+  font-size:.86rem;margin-bottom:8px;outline:none;color:var(--text)}
+.themeSearch:focus{border-color:var(--accent)}
+.themeGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;max-height:220px;overflow-y:auto;padding-right:2px}
+@media (max-width:360px){.themeGrid{grid-template-columns:1fr}}
+.themeOpt{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 9px;border-radius:9px;
+  background:var(--bg2);border:1px solid var(--line);font-size:.8rem;font-weight:600;text-transform:capitalize;
+  text-align:left;transition:border-color .15s,transform .12s;min-width:0}
+.themeOpt:hover{border-color:var(--accent);transform:translateY(-1px)}
+.themeOpt.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.themeOptName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Custom Colors Studio inside Theme Section */
+.customColorsBox{margin-top:11px;padding-top:10px;border-top:1px solid var(--line)}
+.customColorsHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;
+  font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.customColorGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.colorToken{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 8px;border-radius:8px;
+  background:var(--bg2);border:1px solid var(--line);font-size:.74rem;font-weight:600;color:var(--text)}
+.colorToken span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.colorToken input[type="color"]{width:24px;height:20px;padding:0;border:1px solid var(--line);border-radius:5px;
+  background:transparent;cursor:pointer;flex-shrink:0}
+.colorToken input[type="color"]::-webkit-color-swatch-wrapper{padding:0}
+.colorToken input[type="color"]::-webkit-color-swatch{border:none;border-radius:4px}
+.customColorActions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
 
 .section{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);
-  border-radius:var(--radius);padding:16px;margin-bottom:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.78rem;font-weight:600;
+  border-radius:var(--radius);padding:15px;margin-bottom:14px;box-shadow:0 10px 30px rgba(0,0,0,.22)}
+.label{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.78rem;font-weight:600;
   letter-spacing:.06em;color:var(--muted);text-transform:uppercase;margin-bottom:10px}
 
-.addrRow{display:flex;align-items:center;gap:10px;background:#0a1228;border:1px solid var(--line);
-  border-radius:12px;padding:10px 10px 10px 16px}
+.addrRow{display:flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--line);
+  border-radius:12px;padding:9px 10px 9px 14px}
 .addr{flex:1;min-width:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:clamp(.95rem,2.6vw,1.25rem);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  font-size:clamp(.9rem,3.4vw,1.22rem);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .addrRow .iconBtn{width:36px;height:36px;flex-shrink:0;background:var(--accent);border-color:transparent;color:#fff}
 
 .actionsRow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
 @media (max-width:560px){.actionsRow{grid-template-columns:repeat(2,1fr)}}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 12px;border-radius:10px;
-  background:var(--card);border:1px solid var(--line);font-weight:600;font-size:.9rem;
-  transition:transform .15s,background .15s}
-.btn:hover{background:#1c2846}.btn:active{transform:scale(.97)}
+.btn{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 12px;min-height:42px;border-radius:10px;
+  background:var(--card);border:1px solid var(--line);font-weight:600;font-size:.88rem;
+  transition:transform .15s,background .15s;white-space:nowrap}
+.btn:hover{background:color-mix(in srgb, var(--card) 82%, var(--accent))}.btn:active{transform:scale(.97)}
 .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
 .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#fff}
 .btn.danger{color:#ffb4b4;border-color:#4a2030}.btn.danger:hover{background:#2a1a24}
 .btn i{font-size:.95em}
 
 .metaRow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
-  margin-top:12px;font-size:.85rem;color:var(--muted)}
+  margin-top:12px;font-size:.84rem;color:var(--muted)}
 .switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
-.switch input{accent-color:var(--accent);width:16px;height:16px}
+.switch input{accent-color:var(--accent);width:16px;height:16px;-webkit-appearance:auto;appearance:auto}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
-  background:#16213f;border:1px solid var(--line);font-size:.78rem;color:var(--muted);font-weight:600;max-width:100%}
+  background:var(--bg2);border:1px solid var(--line);font-size:.78rem;color:var(--muted);font-weight:600;max-width:100%}
 .pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pill.ok{color:#9be4c5;border-color:#1c4a3a;background:#0f2b22}
 .pill.warn{color:#ffd79a;border-color:#5b4318;background:#2a2110}
 .pill.bad{color:#ffb4b4;border-color:#4a2030;background:#2a1820}
 
-.cardHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.cardHead h2{margin:0;font-size:1.05rem;display:flex;align-items:center;gap:8px}
+.cardHead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.cardHead h2{margin:0;font-size:1.05rem;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .msgList{display:flex;flex-direction:column;gap:8px}
-.msgRow{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;
-  background:#0a1228;border:1px solid var(--line);text-align:left;width:100%;transition:background .15s}
-.msgRow:hover{background:#101b36}
-.msgRow.unread{border-color:#2c4a8a;background:#0d1730}
+.msgRow{display:flex;gap:11px;align-items:center;padding:12px;border-radius:12px;
+  background:var(--bg2);border:1px solid var(--line);text-align:left;width:100%;transition:background .15s}
+.msgRow:hover{background:color-mix(in srgb, var(--bg2) 85%, var(--accent))}
+.msgRow.unread{border-color:var(--accent);background:color-mix(in srgb, var(--bg2) 90%, var(--accent))}
 .avatar{width:38px;height:38px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;
   font-weight:700;color:#fff;font-size:.95rem}
 .msgMain{flex:1;min-width:0}
 .msgFrom{font-weight:600;font-size:.92rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.msgSubj{font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#c7d2fe;margin-top:2px}
-.msgMeta{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+.msgSubj{font-size:.86rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text);opacity:.88;margin-top:2px}
+.msgMeta{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0}
 .msgTime{font-size:.75rem;color:var(--muted);white-space:nowrap}
 .unreadDot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
-.empty{padding:28px 10px;text-align:center;color:var(--muted);font-size:.92rem}
+.empty{padding:26px 10px;text-align:center;color:var(--muted);font-size:.9rem}
 .empty i{display:block;font-size:2rem;margin-bottom:10px;opacity:.5}
 
-.otpBanner{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;
+.otpBanner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 14px;
   background:rgba(16,185,129,.12);border-bottom:1px solid #1c4a3a;color:#9be4c5;font-size:.86rem}
 .otpBanner.hidden{display:none}
 .otpCode{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:800;font-size:1.05rem;
   letter-spacing:.08em;color:#fff;background:#0f2b22;padding:3px 9px;border-radius:6px;border:1px solid #266952}
 
+.smsOtpBar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 12px;margin-top:10px;
+  border-radius:11px;background:rgba(16,185,129,.12);border:1px solid #1c4a3a;color:#9be4c5;font-size:.85rem}
+.smsOtpBar.hidden{display:none}
+.smsCopyChip{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:8px;
+  background:var(--accent);color:#fff;font-size:.75rem;font-weight:700;border:0;white-space:nowrap}
+.smsCopyChip:hover{filter:brightness(1.08)}
+
 .reader{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;padding-bottom:var(--safe-b)}
 .reader.hidden{display:none}
 .readerHead{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);
-  background:rgba(11,16,32,.85);backdrop-filter:blur(10px)}
+  background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px)}
 .readerTitle{flex:1;min-width:0;font-weight:700;font-size:.98rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .readerMeta{padding:10px 16px;font-size:.82rem;color:var(--muted);border-bottom:1px solid var(--line)}
 .readerMeta strong{color:var(--text);font-weight:600}
@@ -114,30 +164,58 @@ a{color:var(--accent2)}
 .drawerBackdrop.hidden{display:none}
 .drawer h3{margin:0 0 16px;font-size:1.05rem;display:flex;align-items:center;justify-content:space-between}
 .drawer h4{margin:18px 0 8px;font-size:.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-.drawer .info{background:#0a1228;border:1px solid var(--line);border-radius:10px;padding:10px 12px;
+.drawer .info{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;
   font-size:.82rem;line-height:1.5;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  word-break:break-all;color:#c7d2fe;white-space:pre-wrap}
+  word-break:break-all;color:var(--text);white-space:pre-wrap}
 .drawer .rowButtons{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-.drawer select,.drawer input{width:100%;padding:9px 10px;border-radius:10px;background:#0a1228;border:1px solid var(--line);color:var(--text)}
+.drawer select,.drawer input{width:100%;padding:9px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line);color:var(--text)}
 
 dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--text);
-  padding:22px;width:min(440px,92vw)}
+  padding:20px;width:min(440px,92vw);max-height:90vh;overflow-y:auto}
 dialog::backdrop{background:rgba(5,10,22,.65);backdrop-filter:blur(3px)}
 dialog h2{margin:0 0 14px;font-size:1.1rem}
 dialog label{display:block;font-size:.85rem;color:var(--muted);margin:12px 0 6px}
-dialog input,dialog select{width:100%;padding:10px 12px;border-radius:10px;background:#0a1228;
+dialog input,dialog select{width:100%;padding:10px 12px;border-radius:10px;background:var(--bg2);
   border:1px solid var(--line);color:var(--text);outline:none}
 dialog input:focus,dialog select:focus{border-color:var(--accent)}
 .dialogActions{display:flex;gap:8px;margin-top:18px}
 .dialogActions button{flex:1}
 
-.toast{position:fixed;left:50%;bottom:calc(24px + var(--safe-b));transform:translate(-50%,20px);
-  background:#16213f;color:#fff;border:1px solid var(--line);padding:10px 16px;border-radius:999px;
-  font-size:.88rem;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:100;
-  box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;align-items:center;gap:8px}
+.toast{position:fixed;left:50%;bottom:calc(20px + var(--safe-b));transform:translate(-50%,20px);
+  background:var(--card);color:var(--text);border:1px solid var(--line);padding:10px 16px;border-radius:999px;
+  font-size:.86rem;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:100;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;align-items:center;gap:8px;max-width:92vw}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-.phoneRow{display:grid;grid-template-columns:110px 1fr;gap:8px;margin-bottom:10px}
+/* System-themed Phone Number Row */
+.phoneRow{display:grid;grid-template-columns:86px 1fr;gap:8px;margin-bottom:10px}
+.phoneRow input{
+  background:var(--bg2);
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:11px 12px;
+  min-height:44px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.95rem;
+  font-weight:600;
+  outline:none;
+  width:100%;
+  min-width:0;
+  transition:border-color .15s,background .15s,box-shadow .15s;
+}
+.phoneRow input::placeholder{color:var(--muted);opacity:.72;font-weight:400}
+.phoneRow input:focus{
+  border-color:var(--accent);
+  background:color-mix(in srgb, var(--bg2) 86%, var(--accent));
+  box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+@media (max-width:420px){
+  .phoneRow{grid-template-columns:76px 1fr;gap:6px}
+  .phoneRow input{padding:10px;font-size:.9rem}
+  .themeBtn{padding:0 8px}
+  .iconBtn{width:35px;height:35px}
+}
 .subtle{font-size:.82rem;color:var(--muted);line-height:1.55}
 @media (min-width:640px){.app{padding-left:20px;padding-right:20px}.section{padding:20px}}
 </style>
@@ -148,6 +226,46 @@ dialog input:focus,dialog select:focus{border-color:var(--accent)}
   <header class="topbar">
     <div class="brand"><i class="fa-solid fa-envelope-open-text"></i> HEXTempMail Lab</div>
     <div class="topActions">
+      <div class="themeWrap">
+        <button class="themeBtn" id="themeToggleBtn" title="Switch Theme &amp; Custom Colors">
+          <i class="fa-solid fa-palette"></i>
+          <span class="themeDots" id="activeThemeDots">
+            <span style="background:#3b82f6"></span>
+            <span style="background:#06b6d4"></span>
+            <span style="background:#10b981"></span>
+            <span style="background:#0b1020"></span>
+          </span>
+        </button>
+        <div class="themePopover hidden" id="themePopover">
+          <div class="themePopHead">
+            <span><i class="fa-solid fa-swatchbook"></i> Themes (<span id="themeCountLabel">0</span>)</span>
+            <button type="button" class="btn" id="resetThemeBtn" style="padding:3px 8px;min-height:28px;font-size:.72rem">Reset</button>
+          </div>
+          <input type="text" class="themeSearch" id="themeSearchInput" placeholder="Search 71 themes (e.g. dracula, cyberpunk, nord)…" autocomplete="off" />
+          <div class="themeGrid" id="themeGrid"></div>
+
+          <div class="customColorsBox">
+            <div class="customColorsHead">
+              <span><i class="fa-solid fa-eye-dropper"></i> Custom Colors</span>
+              <span id="customBadge" style="font-size:.68rem;color:var(--accent)">Preset</span>
+            </div>
+            <div class="customColorGrid">
+              <label class="colorToken" for="customPrimary"><span>Primary</span><input type="color" id="customPrimary" value="#4b6bfb" /></label>
+              <label class="colorToken" for="customSecondary"><span>Secondary</span><input type="color" id="customSecondary" value="#7b92b2" /></label>
+              <label class="colorToken" for="customAccent"><span>Accent</span><input type="color" id="customAccent" value="#67cba0" /></label>
+              <label class="colorToken" for="customNeutral"><span>Neutral</span><input type="color" id="customNeutral" value="#181a2a" /></label>
+              <label class="colorToken" for="customBase100"><span>Base 100</span><input type="color" id="customBase100" value="#ffffff" /></label>
+              <label class="colorToken" for="customBase200"><span>Base 200</span><input type="color" id="customBase200" value="#f2f2f2" /></label>
+              <label class="colorToken" for="customBase300"><span>Base 300</span><input type="color" id="customBase300" value="#e6e6e6" /></label>
+              <label class="colorToken" for="customBaseContent"><span>Text Base</span><input type="color" id="customBaseContent" value="#181a2a" /></label>
+            </div>
+            <div class="customColorActions">
+              <button type="button" class="btn" id="syncThemeColorsBtn" style="padding:5px 8px;min-height:30px;font-size:.74rem"><i class="fa-solid fa-rotate-left"></i> Sync Preset</button>
+              <button type="button" class="btn primary" id="applyCustomColorsBtn" style="padding:5px 8px;min-height:30px;font-size:.74rem"><i class="fa-solid fa-check"></i> Apply Custom</button>
+            </div>
+          </div>
+        </div>
+      </div>
       <button class="iconBtn" id="qrBtn" title="Address QR Code"><i class="fa-solid fa-qrcode"></i></button>
       <button class="iconBtn" id="refreshTopBtn" title="Refresh inbox"><i class="fa-solid fa-arrows-rotate"></i></button>
       <button class="iconBtn" id="menuBtn" title="Settings &amp; Diagnostics"><i class="fa-solid fa-sliders"></i></button>
@@ -179,7 +297,7 @@ dialog input:focus,dialog select:focus{border-color:var(--accent)}
     <div class="cardHead">
       <h2><i class="fa-solid fa-inbox"></i> Inbox</h2>
       <div style="display:flex;gap:8px;align-items:center">
-        <button class="btn" id="demoMailBtn" style="padding:5px 10px;font-size:.78rem" title="Simulate an incoming email"><i class="fa-solid fa-flask"></i> Test Mail</button>
+        <button class="btn" id="demoMailBtn" style="padding:6px 10px;min-height:34px;font-size:.78rem" title="Simulate an incoming email"><i class="fa-solid fa-flask"></i> Test Mail</button>
         <span class="pill" id="msgCount">0</span>
       </div>
     </div>
@@ -191,10 +309,10 @@ dialog input:focus,dialog select:focus{border-color:var(--accent)}
   <section class="section">
     <div class="cardHead">
       <h2><i class="fa-solid fa-mobile-screen-button"></i>SMS
-        <span class="pill ok" id="smsPoolBadge" style="margin-left:8px"><i class="fa-solid fa-satellite-dish"></i> <span>Live SMS Pool</span></span>
+        <span class="pill ok" id="smsPoolBadge"><i class="fa-solid fa-satellite-dish"></i> <span>Live SMS Pool</span></span>
       </h2>
       <div style="display:flex;gap:8px;align-items:center">
-        <button class="btn" id="refreshSmsBtn" style="padding:5px 10px;font-size:.78rem" title="Refresh live SMS inbox"><i class="fa-solid fa-arrows-rotate"></i> Sync SMS</button>
+        <button class="btn" id="refreshSmsBtn" style="padding:6px 10px;min-height:34px;font-size:.78rem" title="Refresh live SMS inbox"><i class="fa-solid fa-arrows-rotate"></i> Sync SMS</button>
         <span class="pill" id="smsCount">0</span>
       </div>
     </div>
@@ -202,8 +320,8 @@ dialog input:focus,dialog select:focus{border-color:var(--accent)}
       Connects to <b>live public SMS gateway numbers</b> to receive real incoming SMS messages, with local OTP dispatch &amp; verification.
     </p>
     <div class="phoneRow">
-      <input id="phoneCc" value="+1" placeholder="+1" autocomplete="off" />
-      <input id="phoneInput" placeholder="(555) 010-0123" autocomplete="off" />
+      <input id="phoneCc" value="+1" placeholder="+1" inputmode="tel" autocomplete="off" />
+      <input id="phoneInput" placeholder="(555) 010-0123" inputmode="tel" autocomplete="off" />
     </div>
     <div class="actionsRow" style="grid-template-columns:repeat(3,1fr)">
       <button class="btn" id="genPhoneBtn"><i class="fa-solid fa-shuffle"></i> Generate</button>
@@ -212,7 +330,14 @@ dialog input:focus,dialog select:focus{border-color:var(--accent)}
     </div>
     <div class="metaRow">
       <span class="pill" id="phoneStatusPill"><span>Idle</span></span>
-      <button class="btn" id="copyPhoneBtn" style="padding:4px 10px;font-size:.78rem"><i class="fa-regular fa-copy"></i> Copy Number</button>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="copySmsOtpHeaderBtn" style="padding:5px 10px;min-height:32px;font-size:.78rem"><i class="fa-solid fa-key"></i> Copy OTP</button>
+        <button class="btn" id="copyPhoneBtn" style="padding:5px 10px;min-height:32px;font-size:.78rem"><i class="fa-regular fa-copy"></i> Copy Number</button>
+      </div>
+    </div>
+    <div class="smsOtpBar hidden" id="smsOtpBar">
+      <span><i class="fa-solid fa-shield-halved"></i> Active SMS OTP: <span class="otpCode" id="smsOtpCodeVal">——</span></span>
+      <button class="btn primary" id="copySmsOtpBtn" style="padding:5px 12px;min-height:32px;font-size:.8rem"><i class="fa-regular fa-copy"></i> Copy OTP</button>
     </div>
     <div class="msgList" id="smsList" style="margin-top:12px">
       <div class="empty" style="padding:18px 10px"><i class="fa-regular fa-comment-dots"></i>Click <b>Generate</b> for a live SMS number, then <b>Sync SMS</b> to read real incoming texts.</div>
@@ -312,6 +437,94 @@ dialog input:focus,dialog select:focus{border-color:var(--accent)}
 (() => {
   "use strict";
 
+  var THEME_SWATCHES = {
+    corporate:     ['#4b6bfb', '#7b92b2', '#67cba0', '#181a2a'],
+    cupcake:       ['#65c3c8', '#ef9fbc', '#eeaf3a', '#291334'],
+    bumblebee:     ['#e0a82e', '#f9d72f', '#181830', '#181830'],
+    emerald:       ['#66cc8a', '#377cfb', '#ea5234', '#333c4d'],
+    synthwave:     ['#e779c1', '#58c7f3', '#f3cc30', '#20134e'],
+    retro:         ['#ef9995', '#a4cbb4', '#ebdc99', '#7d7259'],
+    cyberpunk:     ['#ff7598', '#75d1f0', '#c07eec', '#423f00'],
+    valentine:     ['#e96d7b', '#a991f7', '#88dbdd', '#af4670'],
+    halloween:     ['#f28c18', '#6d3a9c', '#51a800', '#1b1d1d'],
+    garden:        ['#5c7f67', '#ecf4e7', '#fae5e5', '#5d5656'],
+    forest:        ['#1eb854', '#1fd65f', '#d99330', '#110e0e'],
+    aqua:          ['#09ecf3', '#966fb3', '#ffe999', '#3b8ea5'],
+    lofi:          ['#808080', '#4d4d4d', '#1a1a1a', '#000000'],
+    pastel:        ['#d1c1d7', '#f6cbd1', '#b4e9d6', '#70acc7'],
+    fantasy:       ['#6e0b75', '#007ebd', '#f8860d', '#1f2937'],
+    wireframe:     ['#b8b8b8', '#b8b8b8', '#b8b8b8', '#ebebeb'],
+    black:         ['#333333', '#333333', '#333333', '#141414'],
+    luxury:        ['#ffffff', '#152747', '#513448', '#331800'],
+    dracula:       ['#ff79c6', '#bd93f9', '#ffb86c', '#414558'],
+    cmyk:          ['#45aeee', '#e8488a', '#fff232', '#1a1a1a'],
+    autumn:        ['#8c0327', '#d85251', '#d59b6a', '#826a5c'],
+    business:      ['#1c4e80', '#7c909a', '#ea6947', '#23282e'],
+    acid:          ['#ff00ff', '#ff7f00', '#c4ff00', '#150f82'],
+    lemonade:      ['#519903', '#e9e92e', '#f7f9ca', '#191a3f'],
+    night:         ['#38bdf8', '#818cf8', '#f472b6', '#1e293b'],
+    coffee:        ['#db924b', '#263e3f', '#10576d', '#120c12'],
+    winter:        ['#047aff', '#463aa2', '#c148ac', '#021431'],
+    dim:           ['#9ca3af', '#6b7280', '#4b5563', '#374151'],
+    nord:          ['#5e81ac', '#81a1c1', '#88c0d0', '#4c566a'],
+    sunset:        ['#ff865b', '#fd6f9c', '#b387fa', '#1b1626'],
+    caramellatte:  ['#d18f50', '#8e6844', '#b25828', '#3b2c23'],
+    abyss:         ['#0077b6', '#00b4d8', '#90e0ef', '#03045e'],
+    silk:          ['#ffc2d4', '#ffb5a7', '#fcd5ce', '#e8e8e4'],
+
+    /* ---- extra themes ---- */
+    midnight:      ['#6366f1', '#22d3ee', '#f59e0b', '#0b1020'],
+    ocean:         ['#0ea5e9', '#14b8a6', '#f97316', '#082f49'],
+    lavender:      ['#a78bfa', '#f0abfc', '#fbcfe8', '#221c35'],
+    mint:          ['#34d399', '#22d3ee', '#a3e635', '#0f2e26'],
+    rose:          ['#fb7185', '#f472b6', '#fda4af', '#2a0d18'],
+    sand:          ['#d4a373', '#ccd5ae', '#faedcd', '#3f3a33'],
+    berry:         ['#be185d', '#7c3aed', '#f59e0b', '#1a0b14'],
+    neon:          ['#00ffc8', '#ff00a0', '#f9f871', '#0a0a12'],
+    vintage:       ['#b5838d', '#6d6875', '#e5989b', '#2f2a2e'],
+    graphite:      ['#6b7280', '#9ca3af', '#f59e0b', '#111318'],
+    sakura:        ['#f472b6', '#c084fc', '#fda4af', '#2b1b26'],
+    deepsea:       ['#1e40af', '#0891b2', '#22d3ee', '#04121f'],
+    mocha:         ['#a16207', '#78350f', '#d97706', '#1c1412'],
+    citrus:        ['#84cc16', '#facc15', '#fb923c', '#1a1d0e'],
+    arctic:        ['#38bdf8', '#a5b4fc', '#e0f2fe', '#0f172a'],
+    ember:         ['#ef4444', '#f97316', '#facc15', '#1a0f0a'],
+    jade:          ['#10b981', '#059669', '#a7f3d0', '#08201a'],
+    plum:          ['#9333ea', '#db2777', '#f0abfc', '#1c0f24'],
+    sky:           ['#0ea5e9', '#7dd3fc', '#e0f2fe', '#0c1b2a'],
+    terracotta:    ['#c2410c', '#ea580c', '#fbbf24', '#2a1a12'],
+    galaxy:        ['#8b5cf6', '#ec4899', '#22d3ee', '#0a0518'],
+    monochrome:    ['#ffffff', '#a3a3a3', '#525252', '#0a0a0a'],
+    sunrise:       ['#fb923c', '#fbbf24', '#fda4af', '#2b1a12'],
+    evergreen:     ['#22c55e', '#84cc16', '#facc15', '#07130c'],
+    cotton:        ['#f9a8d4', '#c4b5fd', '#a7f3d0', '#fdf2f8'],
+    cloud:         ['#60a5fa', '#a78bfa', '#f472b6', '#f8fafc'],
+    paper:         ['#2563eb', '#64748b', '#0d9488', '#f5f5f4'],
+    obsidian:      ['#f59e0b', '#f43f5e', '#38bdf8', '#0c0c11'],
+    cactus:        ['#7cb518', '#f2c14e', '#f78154', '#1e2a1a'],
+    coral:         ['#ff6b6b', '#4ecdc4', '#ffe66d', '#1a1420'],
+    royal:         ['#7c3aed', '#2563eb', '#f59e0b', '#0f0a24'],
+    blush:         ['#f4acb7', '#9d8189', '#ffcad4', '#2b2024'],
+    twilight:      ['#8b5cf6', '#06b6d4', '#fb7185', '#141026'],
+    bamboo:        ['#4d7c0f', '#a3e635', '#fbbf24', '#0f1a0a'],
+    frost:         ['#93c5fd', '#c7d2fe', '#bae6fd', '#0b1220'],
+    magma:         ['#dc2626', '#f97316', '#fde047', '#150a08'],
+    opal:          ['#a5f3fc', '#ddd6fe', '#fbcfe8', '#151a24'],
+    toffee:        ['#b45309', '#92400e', '#fcd34d', '#1a1210']
+  };
+
+  var DEFAULT_SWATCH = ['#4b6bfb', '#7b92b2', '#67cba0', '#181a2a'];
+  var THEMES = Object.keys(THEME_SWATCHES);
+
+  var THEME_KEYS = [
+    'primary', 'primary-content',
+    'secondary', 'secondary-content',
+    'accent', 'accent-content',
+    'neutral', 'neutral-content',
+    'base-100', 'base-200', 'base-300', 'base-content'
+  ];
+
+  const THEME_KEY = "tmlab_theme_v5";
   const SESSION_KEY = "tmlab_session_v5";
   const HISTORY_KEY = "tmlab_history_v5";
   const PROVIDER_KEY = "tmlab_provider_v5";
@@ -6457,6 +6670,11 @@ zzz.com`;
         msgList = $("msgList"), msgCount = $("msgCount"), refreshTopBtn = $("refreshTopBtn"),
         menuBtn = $("menuBtn"), providerBadge = $("providerBadge"), demoMailBtn = $("demoMailBtn"),
         qrBtn = $("qrBtn"), domainCountNote = $("domainCountNote");
+  const themeToggleBtn = $("themeToggleBtn"), themePopover = $("themePopover"),
+        themeSearchInput = $("themeSearchInput"), themeGrid = $("themeGrid"),
+        themeCountLabel = $("themeCountLabel"), activeThemeDots = $("activeThemeDots"),
+        resetThemeBtn = $("resetThemeBtn"), customBadge = $("customBadge"),
+        syncThemeColorsBtn = $("syncThemeColorsBtn"), applyCustomColorsBtn = $("applyCustomColorsBtn");
   const reader = $("reader"), readerBack = $("readerBack"), readerDelete = $("readerDelete"),
         readerSubject = $("readerSubject"), readerMeta = $("readerMeta"), readerFrame = $("readerFrame"),
         readerText = $("readerText"), tabHtml = $("tabHtml"), tabText = $("tabText"),
@@ -6473,13 +6691,17 @@ zzz.com`;
   const phoneCc = $("phoneCc"), phoneInput = $("phoneInput"), genPhoneBtn = $("genPhoneBtn"),
         sendPhoneBtn = $("sendPhoneBtn"), verifyPhoneBtn = $("verifyPhoneBtn"), phoneStatusPill = $("phoneStatusPill"),
         smsPoolBadge = $("smsPoolBadge"), refreshSmsBtn = $("refreshSmsBtn"), smsCount = $("smsCount"),
-        smsList = $("smsList"), copyPhoneBtn = $("copyPhoneBtn");
+        smsList = $("smsList"), copyPhoneBtn = $("copyPhoneBtn"), smsOtpBar = $("smsOtpBar"),
+        smsOtpCodeVal = $("smsOtpCodeVal"), copySmsOtpBtn = $("copySmsOtpBtn"),
+        copySmsOtpHeaderBtn = $("copySmsOtpHeaderBtn");
   const toastEl = $("toast"), toastText = $("toastText");
 
   let session = null, allDomainsCache = [], messagesCache = [], mockMessages = [];
   let autoTimer = null, countdown = AUTO_MS / 1000, currentReaderId = null, phoneOTP = null;
   let isBusy = false;
   let smsPoolCache = [], activeSmsNumber = null, smsMessagesCache = [];
+  let currentTheme = "corporate";
+  let customColors = {};
 
   const rnd = (n) => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };
   const randString = (len, alphabet) => {
@@ -6510,6 +6732,214 @@ zzz.com`;
     toastEl.classList.add("show");
     clearTimeout(toast._t); toast._t = setTimeout(() => toastEl.classList.remove("show"), 2000);
   };
+
+  /* ---- UPGRADED THEME & CUSTOM-COLORS ENGINE ---- */
+  function hexToRgb(hex) {
+    const clean = String(hex || "").replace("#", "");
+    if (clean.length !== 6) return { r: 15, g: 23, b: 48 };
+    return {
+      r: parseInt(clean.slice(0, 2), 16),
+      g: parseInt(clean.slice(2, 4), 16),
+      b: parseInt(clean.slice(4, 6), 16)
+    };
+  }
+  function isLightColor(hex) {
+    const { r, g, b } = hexToRgb(hex);
+    return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.62;
+  }
+  function mixHex(hex1, hex2, weight) {
+    const a = hexToRgb(hex1), b = hexToRgb(hex2);
+    const w = Math.max(0, Math.min(1, weight));
+    const r = Math.round(a.r * (1 - w) + b.r * w);
+    const g = Math.round(a.g * (1 - w) + b.g * w);
+    const bl = Math.round(a.b * (1 - w) + b.b * w);
+    return `#${[r, g, bl].map(v => v.toString(16).padStart(2, "0")).join("")}`;
+  }
+
+  function applyPaletteToRoot(primary, secondary, accent, neutral, base100, base200, base300, baseContent) {
+    const root = document.documentElement;
+    const light = isLightColor(base100);
+    const bg = base100 || neutral;
+    const bg2 = base200 || (light ? mixHex(bg, "#000000", 0.05) : mixHex(bg, "#ffffff", 0.05));
+    const card = base300 || (light ? mixHex(bg, "#000000", 0.08) : mixHex(bg, "#ffffff", 0.09));
+    const card2 = light ? mixHex(bg, "#000000", 0.04) : mixHex(bg, "#ffffff", 0.04);
+    const text = baseContent || (light ? "#0f172a" : "#f1f5f9");
+    const muted = light ? "#475569" : "#94a3b8";
+    const line = light ? mixHex(bg, "#000000", 0.16) : mixHex(bg, "#ffffff", 0.16);
+
+    root.style.setProperty("--bg", bg);
+    root.style.setProperty("--bg2", bg2);
+    root.style.setProperty("--card", card);
+    root.style.setProperty("--card2", card2);
+    root.style.setProperty("--text", text);
+    root.style.setProperty("--muted", muted);
+    root.style.setProperty("--line", line);
+    root.style.setProperty("--accent", primary);
+    root.style.setProperty("--accent2", secondary || accent);
+
+    activeThemeDots.innerHTML = [primary, secondary, accent, neutral]
+      .map(c => `<span style="background:${c}"></span>`).join("");
+  }
+
+  function applySystemTheme(theme) {
+    currentTheme = theme;
+    document.documentElement.setAttribute("data-theme", theme);
+    document.querySelectorAll(".theme-card, .themeOpt").forEach(card => {
+      card.classList.toggle("active", card.dataset.theme === theme);
+    });
+    try {
+      localStorage.setItem("neon-theme", theme);
+      localStorage.setItem(THEME_KEY, theme);
+    } catch (_) {}
+
+    const c = THEME_SWATCHES[theme] || ['#4b6bfb', '#7b92b2', '#67cba0', '#181a2a'];
+    const baseSwatch = c[3] || '#181a2a';
+    const light = isLightColor(baseSwatch);
+    const defBase100 = light ? '#ffffff' : baseSwatch;
+    const defBase200 = light ? '#f2f2f2' : mixHex(baseSwatch, '#ffffff', 0.06);
+    const defBase300 = light ? '#e6e6e6' : mixHex(baseSwatch, '#ffffff', 0.11);
+    const defBaseContent = light ? '#181a2a' : '#f1f5f9';
+
+    $("customPrimary").value = c[0] || '#4b6bfb';
+    $("customSecondary").value = c[1] || '#7b92b2';
+    $("customAccent").value = c[2] || '#67cba0';
+    $("customNeutral").value = c[3] || '#181a2a';
+    $("customBase100").value = defBase100;
+    $("customBase200").value = defBase200;
+    $("customBase300").value = defBase300;
+    $("customBaseContent").value = defBaseContent;
+
+    customColors = {};
+    const root = document.documentElement;
+    ['primary', 'secondary', 'accent', 'neutral', 'base-100', 'base-200', 'base-300', 'base-content']
+      .forEach(p => root.style.removeProperty(`--${p}`));
+    try { localStorage.removeItem('neon-custom-colors'); } catch (_) {}
+
+    applyPaletteToRoot(c[0], c[1], c[2], c[3], defBase100, defBase200, defBase300, defBaseContent);
+    if (customBadge) customBadge.textContent = theme;
+  }
+
+  function applyCustomColors(colors) {
+    customColors = colors;
+    const root = document.documentElement;
+    for (const [key, val] of Object.entries(colors)) {
+      if (val) root.style.setProperty(`--${key}`, val);
+    }
+    try { localStorage.setItem('neon-custom-colors', JSON.stringify(colors)); } catch (_) {}
+
+    if (colors.primary) $("customPrimary").value = colors.primary;
+    if (colors.secondary) $("customSecondary").value = colors.secondary;
+    if (colors.accent) $("customAccent").value = colors.accent;
+    if (colors.neutral) $("customNeutral").value = colors.neutral;
+    if (colors['base-100']) $("customBase100").value = colors['base-100'];
+    if (colors['base-200']) $("customBase200").value = colors['base-200'];
+    if (colors['base-300']) $("customBase300").value = colors['base-300'];
+    if (colors['base-content']) $("customBaseContent").value = colors['base-content'];
+
+    applyPaletteToRoot(
+      colors.primary || $("customPrimary").value,
+      colors.secondary || $("customSecondary").value,
+      colors.accent || $("customAccent").value,
+      colors.neutral || $("customNeutral").value,
+      colors['base-100'] || $("customBase100").value,
+      colors['base-200'] || $("customBase200").value,
+      colors['base-300'] || $("customBase300").value,
+      colors['base-content'] || $("customBaseContent").value
+    );
+    document.querySelectorAll(".theme-card, .themeOpt").forEach(card => card.classList.remove("active"));
+    if (customBadge) customBadge.textContent = "Custom Active";
+  }
+
+  function readCustomColorInputs() {
+    return {
+      'primary': $("customPrimary").value,
+      'secondary': $("customSecondary").value,
+      'accent': $("customAccent").value,
+      'neutral': $("customNeutral").value,
+      'base-100': $("customBase100").value,
+      'base-200': $("customBase200").value,
+      'base-300': $("customBase300").value,
+      'base-content': $("customBaseContent").value
+    };
+  }
+
+  function resetSystemTheme() {
+    const theme = 'corporate';
+    applySystemTheme(theme);
+    customColors = {};
+    const root = document.documentElement;
+    ['primary', 'secondary', 'accent', 'neutral', 'base-100', 'base-200', 'base-300', 'base-content']
+      .forEach(p => root.style.removeProperty(`--${p}`));
+    try { localStorage.removeItem('neon-custom-colors'); } catch (_) {}
+    const c = THEME_SWATCHES.corporate || ['#4b6bfb', '#7b92b2', '#67cba0', '#181a2a'];
+    $("customPrimary").value = c[0] || '#4b6bfb';
+    $("customSecondary").value = c[1] || '#7b92b2';
+    $("customAccent").value = c[2] || '#67cba0';
+    $("customNeutral").value = c[3] || '#181a2a';
+    $("customBase100").value = '#ffffff';
+    $("customBase200").value = '#f2f2f2';
+    $("customBase300").value = '#e6e6e6';
+    $("customBaseContent").value = '#181a2a';
+    applySystemTheme('corporate');
+  }
+
+  function buildThemeGallery(filter = "") {
+    const container = themeGrid;
+    container.innerHTML = "";
+    themeCountLabel.textContent = THEMES.length;
+    const q = filter.trim().toLowerCase();
+    const list = q ? THEMES.filter(t => t.includes(q)) : THEMES;
+    const hasCustom = Object.keys(customColors).length > 0;
+
+    list.forEach(theme => {
+      const colors = THEME_SWATCHES[theme] || ['#4b6bfb', '#7b92b2', '#67cba0', '#181a2a'];
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "themeOpt theme-card" + (!hasCustom && theme === currentTheme ? " active" : "");
+      card.dataset.theme = theme;
+
+      const label = document.createElement("span");
+      label.className = "themeOptName theme-label";
+      label.textContent = theme;
+      card.appendChild(label);
+
+      const strip = document.createElement("span");
+      strip.className = "themeDots swatch-strip";
+      colors.forEach(c => {
+        const span = document.createElement("span");
+        span.style.background = c;
+        strip.appendChild(span);
+      });
+      card.appendChild(strip);
+
+      card.addEventListener("click", () => {
+        applySystemTheme(theme);
+        toast(`Theme: ${theme}`);
+      });
+      container.appendChild(card);
+    });
+  }
+
+  function loadSavedTheme() {
+    try {
+      const custom = localStorage.getItem('neon-custom-colors');
+      if (custom) {
+        const colors = JSON.parse(custom);
+        if (colors && Object.keys(colors).length) {
+          applyCustomColors(colors);
+          return;
+        }
+      }
+    } catch (_) {}
+    try {
+      const saved = localStorage.getItem('neon-theme') || localStorage.getItem(THEME_KEY);
+      if (saved && THEMES.includes(saved)) {
+        applySystemTheme(saved);
+        return;
+      }
+    } catch (_) {}
+    applySystemTheme('corporate');
+  }
 
   function setBusy(state) {
     isBusy = state;
@@ -6708,7 +7138,6 @@ zzz.com`;
         }
       }
 
-      // HexSleuthmail Directory mode (supports all 1,900+ domains starting with 0-mail.com)
       session = {
         providerId: "hexsleuth",
         type: "directory",
@@ -6836,8 +7265,27 @@ zzz.com`;
     if (!text) return null;
     const contextMatch = text.match(/(?:code|otp|pin|verification|passcode|token)[^\d]{0,20}(\d{4,8})\b/i);
     if (contextMatch) return contextMatch[1];
-    const standalone = text.match(/\b(\d{6})\b/);
+    const standalone = text.match(/\b(\d{4,8})\b/);
     return standalone ? standalone[1] : null;
+  }
+
+  function updateSmsOtpBar(code) {
+    if (code) {
+      smsOtpCodeVal.textContent = code;
+      smsOtpBar.classList.remove("hidden");
+    } else {
+      smsOtpCodeVal.textContent = "——";
+      smsOtpBar.classList.add("hidden");
+    }
+  }
+
+  function getActiveSmsOtp() {
+    if (phoneOTP && phoneOTP.code) return phoneOTP.code;
+    for (const m of smsMessagesCache) {
+      const found = extractOtp(m.text);
+      if (found) return found;
+    }
+    return null;
   }
 
   function renderHtml(html) {
@@ -7236,6 +7684,7 @@ zzz.com`;
         const latestOtp = extractOtp(smsMessagesCache[0].text);
         if (latestOtp) {
           phoneOTP = { target: "+" + rawDigits, code: latestOtp, expiresAt: now() + 10 * 60 * 1000, attempts: 0, verified: false };
+          updateSmsOtpBar(latestOtp);
           setPill(phoneStatusPill, `Real SMS synced • Latest OTP: ${latestOtp}`, "ok", "fa-circle-check");
         } else {
           setPill(phoneStatusPill, `Real SMS synced (${smsMessagesCache.length} messages)`, "ok", "fa-circle-check");
@@ -7258,7 +7707,7 @@ zzz.com`;
     smsList.innerHTML = list.map(m => {
       const initial = (m.from || "S").trim().charAt(0).toUpperCase();
       const otp = extractOtp(m.text);
-      return `<button class="msgRow unread" data-sms-id="${esc(m.id)}">
+      return `<div class="msgRow unread" data-sms-id="${esc(m.id)}" style="cursor:pointer">
         <div class="avatar" style="background:${hashColor(m.from)}">${esc(initial)}</div>
         <div class="msgMain">
           <div class="msgFrom">${esc(m.from)} ${otp ? `<span class="pill ok" style="padding:1px 7px;font-size:.7rem;margin-left:6px">OTP: ${esc(otp)}</span>` : ""}</div>
@@ -7266,8 +7715,9 @@ zzz.com`;
         </div>
         <div class="msgMeta">
           <div class="msgTime">${esc(m.timeLabel)}</div>
+          ${otp ? `<button type="button" class="smsCopyChip" data-copy-otp="${esc(otp)}" title="Copy OTP ${esc(otp)}"><i class="fa-regular fa-copy"></i> Copy OTP</button>` : ""}
         </div>
-      </button>`;
+      </div>`;
     }).join("");
   }
 
@@ -7296,6 +7746,7 @@ zzz.com`;
     if (digits.length < 6 || digits.length > 15) { setPill(phoneStatusPill, "Enter 6–15 digits", "warn", "fa-triangle-exclamation"); return; }
     const code = String(rnd(1000000)).padStart(6, "0");
     phoneOTP = { target: cc + " " + digits, code, expiresAt: now() + 5 * 60 * 1000, attempts: 0, verified: false };
+    updateSmsOtpBar(code);
     setPill(phoneStatusPill, "OTP code: " + code + " (5m)", "ok", "fa-paper-plane");
     toast("OTP code ready: " + code);
   }
@@ -7338,6 +7789,50 @@ zzz.com`;
   }
   function closeDrawer() { drawer.classList.add("hidden"); drawerBackdrop.classList.add("hidden"); }
 
+  // Header Theme & Custom Colors Events
+  themeToggleBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    themePopover.classList.toggle("hidden");
+    if (!themePopover.classList.contains("hidden")) {
+      buildThemeGallery(themeSearchInput.value);
+      themeSearchInput.focus();
+    }
+  });
+  themePopover.addEventListener("click", (e) => {
+    e.stopPropagation();
+  });
+  themeSearchInput.addEventListener("input", () => buildThemeGallery(themeSearchInput.value));
+  resetThemeBtn.addEventListener("click", () => {
+    resetSystemTheme();
+    buildThemeGallery(themeSearchInput.value);
+    toast("Theme reset to corporate");
+  });
+
+  ["customPrimary", "customSecondary", "customAccent", "customNeutral", "customBase100", "customBase200", "customBase300", "customBaseContent"].forEach(id => {
+    const el = $(id);
+    if (el) {
+      el.addEventListener("input", () => {
+        applyCustomColors(readCustomColorInputs());
+      });
+    }
+  });
+
+  syncThemeColorsBtn.addEventListener("click", () => {
+    applySystemTheme(currentTheme || "corporate");
+    buildThemeGallery(themeSearchInput.value);
+    toast(`Synced ${currentTheme || "corporate"} swatches`);
+  });
+
+  applyCustomColorsBtn.addEventListener("click", () => {
+    applyCustomColors(readCustomColorInputs());
+    buildThemeGallery(themeSearchInput.value);
+    toast("Custom colors applied ✓");
+  });
+
+  document.addEventListener("click", () => {
+    if (!themePopover.classList.contains("hidden")) themePopover.classList.add("hidden");
+  });
+
   copyBtn.addEventListener("click", () => copyText((session && session.address) || DEFAULT_ADDRESS, "Address copied"));
   copyOtpBtn.addEventListener("click", () => copyText(otpCodeVal.textContent, "OTP copied"));
   demoMailBtn.addEventListener("click", simulateIncomingEmail);
@@ -7373,7 +7868,15 @@ zzz.com`;
   });
 
   smsList.addEventListener("click", (e) => {
-    const row = e.target.closest('[data-sms-id]'); if (!row) return; openMessage(row.dataset.smsId);
+    const copyBtnEl = e.target.closest("[data-copy-otp]");
+    if (copyBtnEl) {
+      e.stopPropagation();
+      copyText(copyBtnEl.dataset.copyOtp, `OTP ${copyBtnEl.dataset.copyOtp} copied`);
+      return;
+    }
+    const row = e.target.closest("[data-sms-id]");
+    if (!row) return;
+    openMessage(row.dataset.smsId);
   });
 
   readerBack.addEventListener("click", closeReader);
@@ -7433,9 +7936,20 @@ zzz.com`;
     if (!full) { toast("Generate a number first", "fa-triangle-exclamation"); return; }
     copyText(full, "Phone number copied");
   });
+  copySmsOtpBtn.addEventListener("click", () => {
+    const code = getActiveSmsOtp();
+    if (!code) { toast("No SMS OTP available yet", "fa-triangle-exclamation"); return; }
+    copyText(code, `OTP ${code} copied`);
+  });
+  copySmsOtpHeaderBtn.addEventListener("click", () => {
+    const code = getActiveSmsOtp();
+    if (!code) { toast("No SMS OTP available yet", "fa-triangle-exclamation"); return; }
+    copyText(code, `OTP ${code} copied`);
+  });
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
+      if (!themePopover.classList.contains("hidden")) themePopover.classList.add("hidden");
       if (!reader.classList.contains("hidden")) closeReader();
       if (!drawer.classList.contains("hidden")) closeDrawer();
     }
@@ -7447,6 +7961,8 @@ zzz.com`;
   });
 
   async function init() {
+    loadSavedTheme();
+    buildThemeGallery("");
     renderHistoryInfo();
     await getDomains(true);
     const stored = loadSession();
@@ -7467,6 +7983,7 @@ zzz.com`;
   init();
 })();
 </script>
+
 
 <script>
 // Disable right-click
@@ -8064,5 +8581,6 @@ if (document.addEventListener) {
     });
 }
 </script>
+
 </body>
 </html>
